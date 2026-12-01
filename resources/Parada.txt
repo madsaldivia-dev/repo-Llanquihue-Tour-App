@@ -1,0 +1,5 @@
+PAR001;Puerto Varas;08:00;Punto de encuentro y bienvenida
+PAR002;Saltos del Petrohue;09:30;Recorrido por los saltos de agua
+PAR003;Lago Todos los Santos;11:00;Tiempo libre para fotografias
+PAR004;Volcan Osorno;15:00;Visita a miradores y centro turistico
+PAR005;Frutillar;17:00;Recorrido por la costanera y el Teatro del Lago

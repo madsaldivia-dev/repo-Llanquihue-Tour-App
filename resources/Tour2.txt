@@ -1,0 +1,4 @@
+TOUR001;Ruta Saltos del Petrohue;Recorrido por los principales atractivos naturales del parque;25000;12345678-9;PROV001;PAR001,PAR002,PAR003
+TOUR002;Aventura Volcan Osorno;Excursion al volcan y visita a miradores;32000;98765432-1;PROV002;PAR001,PAR004
+TOUR003;Circuito Lago Llanquihue;Recorrido por las ciudades mas representativas del lago;22000;12345678-9;PROV001;PAR001,PAR005
+TOUR004;Frutillar Cultural;Visita patrimonial enfocada en la historia y cultura local;18000;98765432-1;PROV002;PAR005

@@ -1,7 +1,8 @@
 package ui;
 
 import data.GestorDatos;
-import model.Tour;
+import data.GestorDatos2;
+import model.*;
 
 import java.util.ArrayList;
 
@@ -21,35 +22,96 @@ public class Main {
     public static void main(String[] args) {
 
         // Muestra todos los tours cargados desde el archivo.
-        obtenerTours();
+       cargarRegistros();
 
-        System.out.println("**********************************");
+    }
 
-        // Muestra los tours filtrados por rango de precio.
-        filtrarToursPorRango();
+    private static void cargarRegistros(){
+        
+        GestorDatos2 gestor = new GestorDatos2("resources/Guia.txt", "resources/Proveedor.txt", "resources/Parada.txt", "resources/Tour2.txt");
+//
+//        obtenerGuias(gestor.getGuias());
+//        obtenerProovedor(gestor.getProveedores());
+//        obtenerParada(gestor.getParadas());
+        obtenerTours2(gestor.getTours());
+    }
+
+    private static void obtenerGuias( ArrayList<Guia> guias ){
+
+        
+        if (!guias.isEmpty()) {
+
+            System.out.println("=== TODOS LOS GUIAS ===");
+
+            // Recorre la lista completa de guias y muestra
+            // la información de cada uno utilizando el método toString().
+            for (Guia guia : guias) {
+                System.out.println(guia);
+            }
+        } else {
+            System.out.println("No existen guias registrados");
+        }
+    }
+
+    private static void obtenerProovedor(ArrayList<Proveedor> proveedores){
+
+        if (!proveedores.isEmpty()) {
+
+            System.out.println("=== TODOS LOS PROVEEDORES ===");
+
+            // Recorre la lista completa de proveedores y muestra
+            // la información de cada uno utilizando el método toString().
+            for (Proveedor proveedor : proveedores) {
+                System.out.println(proveedor);
+            }
+        } else {
+            System.out.println("No existen proveedores registrados");
+        }
+
+    }
+
+
+    private static void obtenerParada(ArrayList<Parada> paradas){
+
+        if (!paradas.isEmpty()){
+
+            System.out.println("=== TODOS LAS PARADAS ===");
+
+            // Recorre la lista completa de paradas y muestra
+            // la información de cada uno utilizando el método toString().
+            for (Parada parada : paradas) {
+                System.out.println(parada);
+            }
+        } else {
+            System.out.println("No existen paradas registradas");
+        }
+
     }
 
 
     /**
      * Obtiene y muestra todos los tours registrados.
      */
-    private static void obtenerTours() {
+    private static void obtenerTours2(ArrayList <Tour2> tours) {
 
-        // Crea una instancia de GestorDatos para acceder
-        GestorDatos gestor = new GestorDatos("resources/Tours.txt");
-
-        // Obtiene la lista completa de tours.
-        ArrayList<Tour> tours =
-                gestor.listarTour("resources/Tours.txt");
-
-        if (!tours.isEmpty()) {
+        if (!tours.isEmpty()){
 
             System.out.println("=== TODOS LOS TOURS ===");
 
-            // Recorre la lista completa de tours y muestra
+            // Recorre la lista completa de paradas y muestra
             // la información de cada uno utilizando el método toString().
-            for (Tour tour : tours) {
+            int contador = 0;
+
+            for (Tour2 tour : tours) {
+
+                contador ++;
+
+                System.out.println("Tour numero:"+ contador);
+
+
                 System.out.println(tour);
+
+
             }
         } else {
             System.out.println("No existen tours registrados");

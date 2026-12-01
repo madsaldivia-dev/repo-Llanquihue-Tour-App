@@ -1,0 +1,2 @@
+12345678-9;Juan;Perez;Los Carrera;123;Puerto Varas;Los Lagos;juan.perez@gmail.com;987654321;Español,Inglés;5;Turismo Aventura,Naturaleza
+98765432-1;Maria;Soto;San Martin;456;Frutillar;Los Lagos;maria.soto@gmail.com;912345678;Español,Alemán;8;Turismo Cultural,Historia

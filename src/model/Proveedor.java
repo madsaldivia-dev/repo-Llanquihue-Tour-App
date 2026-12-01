@@ -10,15 +10,17 @@ package model;
 
         private String empresa;
         private String tipoDeServicio;
+        private String codigo;
 
         /**
          * Constructor que inicializa los datos heredados
          * de Personas y los atributos propios del proveedor.
          */
-        public Proveedor(String nombre, String apellido, Direccion direccion, Rut rut, String email, String telefono, String empresa, String tipoDeServicio) {
+        public Proveedor(String nombre, String apellido, Direccion direccion, Rut rut, String email, String telefono, String empresa, String tipoDeServicio, String codigo) {
             super(nombre, apellido, direccion, rut, email, telefono);
             this.empresa = empresa;
             this.tipoDeServicio = tipoDeServicio;
+            this.codigo = codigo;
         }
 
 
@@ -58,6 +60,14 @@ package model;
             this.tipoDeServicio = tipoDeServicio;
         }
 
+        public String getCodigo() {
+            return codigo;
+        }
+
+        public void setCodigo(String codigo) {
+            this.codigo = codigo;
+        }
+
         /**
          * Devuelve una representación en texto del proveedor.
          *
@@ -65,10 +75,19 @@ package model;
          */
         @Override
         public String toString() {
-            return "Proveedores{" +
-                    "empresa='" + empresa + '\'' +
-                    ", tipoDeServicio='" + tipoDeServicio + '\'' +
-                    '}';
+            return """
+            ======== PROVEEDOR ========
+            %s
+            Código           : %s
+            Empresa          : %s
+            Tipo de servicio : %s
+            ==========================
+            """.formatted(
+                    super.toString(),
+                    codigo,
+                    empresa,
+                    tipoDeServicio
+            );
         }
     }
 
