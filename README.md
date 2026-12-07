@@ -1,8 +1,8 @@
 # 🌋 Llanquihue Tour App
 
-### Sistema de gestión de tours turísticos de la Región de Los Lagos
+Sistema de gestión de servicios turísticos de la Región de Los Lagos
 
-*Aventura entre volcanes, lagos y paisajes únicos del sur de Chile* 🌊
+*Aventura entre volcanes, lagos, gastronomía y patrimonio cultural del sur de Chile* 🌊
 
 ---
 
@@ -12,7 +12,6 @@
 - Conceptos aplicados
 - Estructura del proyecto
 - Diagrama de clases
-- Archivos de datos
 - Funcionalidades
 - Cómo ejecutar
 - Ejemplo de salida
@@ -23,21 +22,11 @@
 
 ## 📋 Descripción
 
-**Llanquihue Tour App** es una aplicación desarrollada en **Java 23** que permite gestionar información turística mediante Programación Orientada a Objetos.
+**Llanquihue Tour App** es una aplicación desarrollada en **Java 23** que permite gestionar distintos tipos de servicios turísticos utilizando los principios de la Programación Orientada a Objetos.
 
-El sistema carga datos desde archivos de texto y construye automáticamente objetos relacionados entre sí, permitiendo representar de forma realista la información de tours turísticos, guías, proveedores y paradas.
+El sistema modela experiencias turísticas representativas de la Región de Los Lagos mediante una jerarquía de clases que permite reutilizar código y especializar comportamientos a través de la herencia.
 
-La aplicación almacena los datos en distintos archivos `.txt` y, durante la lectura, establece las relaciones necesarias entre las entidades utilizando códigos y RUT.
-
-Posteriormente el sistema permite:
-
-- Mostrar todos los tours disponibles.
-- Visualizar información completa de cada tour.
-- Relacionar tours con guías turísticos.
-- Relacionar tours con proveedores.
-- Relacionar tours con múltiples paradas.
-- Validar información durante la carga de los archivos.
-- Manejar errores sin detener la ejecución.
+Actualmente el sistema incorpora diferentes servicios turísticos, cada uno con características propias, permitiendo mostrar información detallada sobre actividades gastronómicas, culturales y recreativas.
 
 ---
 
@@ -45,16 +34,14 @@ Posteriormente el sistema permite:
 
 | Concepto | Aplicación |
 |-----------|-----------|
-| 🧱 Programación Orientada a Objetos | Representación de entidades del sistema |
-| 👨‍👩‍👧 Herencia | Guia y Proveedor heredan de Persona |
-| 🔄 Asociación | Tour se relaciona con Guia y Proveedor |
-| 📦 Composición | Tour posee una lista de Paradas |
-| 🔒 Encapsulamiento | Uso de atributos privados |
-| 📂 Lectura de archivos | BufferedReader y FileReader |
-| 📋 Colecciones | ArrayList y List |
-| ⚠️ Manejo de excepciones | try-catch personalizados |
-| ✅ Validaciones | Verificación de RUT y datos |
-| 📝 Text Blocks | Formato de salida con """ |
+| 🧱 Programación Orientada a Objetos | Modelación de servicios turísticos |
+| 👨‍👩‍👧 Herencia | Las clases especializadas heredan de ServicioTuristico |
+| 🔄 Polimorfismo | Uso de métodos sobrescritos para mostrar información |
+| 🔒 Encapsulamiento | Atributos privados y acceso mediante getters/setters |
+| 📝 Sobreescritura | Implementación de métodos toString() y mostrarInformacion() |
+| 📦 Abstracción | Representación de distintos tipos de servicios turísticos |
+| ✅ Buenas prácticas | Organización en paquetes y reutilización de código |
+| 📝 Text Blocks | Formato de salida amigable por consola |
 
 ---
 
@@ -62,30 +49,21 @@ Posteriormente el sistema permite:
 
 ```text
 Llanquihue-TourApp/
-│
-├── resources/
-│   ├── guias.txt
-│   ├── proveedores.txt
-│   ├── paradas.txt
-│   └── tours.txt
+
 │
 ├── src/
-│   ├── model/
-│   │   ├── Persona.java
-│   │   ├── Guia.java
-│   │   ├── Proveedor.java
-│   │   ├── Direccion.java
-│   │   ├── Rut.java
-│   │   ├── Parada.java
-│   │   └── Tour2.java
-│   │
-│   ├── data/
-│   │   └── GestorDatos2.java
-│   │
-│   └── ui/
-│       └── Main.java
 │
-└── README.md
+├── model/
+│   ├── ServicioTuristico.java
+│   ├── RutaGastronomica.java
+│   ├── ExcursionCultural.java
+│   └── PaseosLacustres.java
+│
+├── data/
+│   └── GestorServicios.java
+│
+└── ui/
+    └── Main.java
 ```
 
 ---
@@ -95,130 +73,62 @@ Llanquihue-TourApp/
 ```mermaid
 classDiagram
 
-class Persona{
+class ServicioTuristico{
     -String nombre
-    -String apellido
-    -Direccion direccion
-    -Rut rut
-    -String email
-    -String telefono
+    -String duracion
+    -boolean incluyeSeguro
 }
 
-class Guia{
-    -List idiomas
-    -int aniosExperiencia
-    -List especialidades
+class RutaGastronomica{
+    -String cocinaDestacada
+    -int cantidadDegustaciones
+    -boolean incluyeAlmuerzo
 }
 
-class Proveedor{
-    -String empresa
-    -String tipoDeServicio
-    -String codigo
+class ExcursionCultural{
+    -String tematicaCultural
+    -String lugarHistorico
+    -boolean incluyeMuseo
 }
 
-class Parada{
-    -String lugar
-    -String horaEstimada
-    -String descripcion
-    -String codigo
+class PaseosLacustres{
+    -String tipoEmbarcacion
+    -String duracionNavegacion
+    -boolean incluyeGuia
 }
 
-class Tour2{
-    -String codigo
-    -String nombre
-    -String descripcion
-    -Double precioBase
-    -Guia guiaTuristico
-    -Proveedor proveedor
-    -List<Parada> itinerario
-}
-
-Persona <|-- Guia
-Persona <|-- Proveedor
-
-Tour2 --> Guia
-Tour2 --> Proveedor
-Tour2 --> Parada
-```
-
----
-
-## 📂 Archivos de datos
-
-### guias.txt
-
-```text
-12345678-9;Juan;Perez;Los Carrera;123;Puerto Varas;Los Lagos;juan@gmail.com;987654321;Español,Inglés;5;Turismo Aventura,Naturaleza
-```
-
-### proveedores.txt
-
-```text
-PROV001;12345678-9;Carlos;Gonzalez;Av Los Lagos;123;Puerto Varas;Los Lagos;carlos@turismosur.cl;987111111;Turismo Sur;Transporte Turistico
-```
-
-### paradas.txt
-
-```text
-PAR001;Puerto Varas;08:00;Punto de encuentro y bienvenida
-PAR002;Saltos del Petrohue;09:30;Recorrido por los saltos de agua
-PAR003;Lago Todos los Santos;11:00;Tiempo libre para fotografias
-```
-
-### tours.txt
-
-```text
-TOUR001;Ruta Lagos y Volcanes;Tour panoramico por la cuenca del Lago Llanquihue;35000;12345678-9;PROV001;PAR001,PAR002,PAR003
+ServicioTuristico <|-- RutaGastronomica
+ServicioTuristico <|-- ExcursionCultural
+ServicioTuristico <|-- PaseosLacustres
 ```
 
 ---
 
 ## ✅ Funcionalidades
 
-### Mostrar tours
+### Mostrar servicios turísticos
 
-La aplicación permite cargar y mostrar toda la información asociada a cada tour.
+La aplicación permite visualizar distintos tipos de servicios turísticos disponibles.
 
-### Relacionar entidades
+### Diferenciar tipos de experiencias
 
-Durante la lectura:
+Cada categoría incorpora atributos propios:
 
-- El RUT permite encontrar al guía asociado.
-- El código del proveedor permite encontrar al proveedor correspondiente.
-- Los códigos de las paradas permiten construir el itinerario.
+- Ruta Gastronómica
+- Excursión Cultural
+- Paseo Lacustre
 
-### Mostrar itinerario
+### Aplicar herencia
 
-Cada tour incluye una lista de paradas que forman parte de la experiencia turística.
+Las clases especializadas reutilizan los atributos comunes definidos en ServicioTuristico.
 
-### Validar información
+### Mostrar información detallada
 
-Se verifican los datos antes de crear los objetos.
+Cada servicio presenta una salida personalizada mediante métodos sobrescritos.
 
----
+### Gestión centralizada
 
-## ✅ Validaciones implementadas
-
-| Validación | Acción |
-|------------|---------|
-| Línea vacía | Se omite |
-| Cantidad incorrecta de campos | Se informa y continúa |
-| Archivo inexistente | Se captura IOException |
-| RUT inválido | Se informa y continúa |
-| Código inexistente | No se agrega a la relación |
-| Datos nulos | Se descartan |
-
----
-
-## ⚠️ Manejo de excepciones
-
-La aplicación implementa:
-
-- IOException
-- NumberFormatException
-- RutInvalidoException
-
-Estas excepciones permiten continuar la ejecución aun cuando existan registros incorrectos.
+La clase GestorServicios administra la creación y visualización de los servicios turísticos.
 
 ---
 
@@ -232,56 +142,51 @@ Estas excepciones permiten continuar la ejecución aun cuando existan registros 
 ### Pasos
 
 1. Abrir el proyecto en IntelliJ IDEA.
-2. Verificar que exista la carpeta `resources`.
-3. Confirmar que los archivos `.txt` contengan información válida.
-4. Ejecutar la clase `Main`.
-5. Revisar la salida en consola.
+2. Verificar que todas las clases se encuentren en sus respectivos paquetes.
+3. Ejecutar la clase Main.
+4. Revisar la salida en consola.
 
 ---
 
 ## 🖥️ Ejemplo de salida
 
 ```text
-========== TOUR ==========
-Código      : TOUR001
-Nombre      : Ruta Lagos y Volcanes
-Descripción : Tour panorámico por la cuenca del Lago Llanquihue
-Precio Base : 35000
+======== SERVICIO TURÍSTICO ========
+Nombre          : Ruta Sabores del Sur
+Duración        : 4 horas
+Incluye seguro  : Sí
 
-======== GUÍA ========
-Nombre           : Juan
-Apellido         : Perez
-Idiomas          : Español, Inglés
-Años experiencia : 5
-Especialidades   : Turismo Aventura, Naturaleza
-=====================
+======== RUTA GASTRONÓMICA ========
+Cocina destacada      : Cocina Chilota
+Cantidad degustaciones: 5
+Incluye almuerzo      : Sí
+====================================
+```
 
-======== PROVEEDOR ========
-Código           : PROV001
-Empresa          : Turismo Sur
-Tipo de servicio : Transporte Turístico
-===========================
+```text
+======== SERVICIO TURÍSTICO ========
+Nombre          : Circuito Patrimonial de Chiloé
+Duración        : 3:30 horas
+Incluye seguro  : Sí
 
-========== PARADA ==========
-Código          : PAR001
-Lugar           : Puerto Varas
-Hora estimada   : 08:00
-Descripción     : Punto de encuentro y bienvenida
-============================
+======== EXCURSIÓN CULTURAL ========
+Temática cultural : Cultura Chilota
+Lugar histórico   : Iglesias Patrimoniales de Chiloé
+Incluye museo     : Sí
+====================================
+```
 
-========== PARADA ==========
-Código          : PAR002
-Lugar           : Saltos del Petrohue
-Hora estimada   : 09:30
-Descripción     : Recorrido por los saltos de agua
-============================
+```text
+======== SERVICIO TURÍSTICO ========
+Nombre              : Navegación Todos los Santos
+Duración            : 2 horas
+Incluye seguro      : Sí
 
-========== PARADA ==========
-Código          : PAR003
-Lugar           : Lago Todos los Santos
-Hora estimada   : 11:00
-Descripción     : Tiempo libre para fotografías
-============================
+======== PASEO LACUSTRE ========
+Tipo embarcación     : Catamarán
+Duración navegación  : 120 minutos
+Incluye guía         : Sí
+===============================
 ```
 
 ---
@@ -289,28 +194,27 @@ Descripción     : Tiempo libre para fotografías
 ## 🔮 Mejoras futuras
 
 - [ ] Menú interactivo por consola.
-- [ ] Búsqueda avanzada de tours.
-- [ ] Ordenamiento por precio.
-- [ ] Persistencia de datos.
-- [ ] Escritura de nuevos registros.
+- [ ] Agregar más tipos de servicios turísticos.
+- [ ] Búsqueda por nombre.
+- [ ] Filtros por duración.
+- [ ] Persistencia de datos en archivos.
 - [ ] Integración con JavaFX.
 - [ ] Incorporación de JUnit 5.
-- [ ] Gestión de reservas de clientes.
+- [ ] Gestión de reservas.
 
 ---
 
 ## 👩‍💻 Autora
 
-### Madeleine Alizet Vergara Saldivia
+**Madeleine Alizet Vergara Saldivia**
 
 Estudiante de Analista Programador Computacional.
 
 Proyecto desarrollado para la asignatura de Programación Orientada a Objetos aplicando conceptos de:
 
 - Herencia
-- Asociación
-- Composición
+- Polimorfismo
 - Encapsulamiento
-- Lectura de archivos
-- Manejo de excepciones
+- Sobreescritura de métodos
+- Organización modular
 - Programación Orientada a Objetos en Java 23
