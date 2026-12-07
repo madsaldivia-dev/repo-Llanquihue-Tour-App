@@ -1,7 +1,7 @@
 package ui;
 
-import data.GestorDatos;
 import data.GestorDatos2;
+import data.GestorServicios;
 import model.*;
 
 import java.util.ArrayList;
@@ -22,12 +22,16 @@ public class Main {
     public static void main(String[] args) {
 
         // Muestra todos los tours cargados desde el archivo.
-       cargarRegistros();
+     //  cargarRegistros();
+
+        GestorServicios gestor = new GestorServicios();
+        gestor.mostrarServicios();
 
     }
 
     private static void cargarRegistros(){
-        
+
+
         GestorDatos2 gestor = new GestorDatos2("resources/Guia.txt", "resources/Proveedor.txt", "resources/Parada.txt", "resources/Tour2.txt");
 //
 //        obtenerGuias(gestor.getGuias());
@@ -118,26 +122,9 @@ public class Main {
         }
     }
 
-    private static void filtrarToursPorRango() {
-        GestorDatos gestor = new GestorDatos("resources/Tours.txt");
-        int precioMinimo = 10000;
-        int precioMaximo = 20000;
-
-        ArrayList<Tour> toursFiltrados = gestor.buscarToursPorRangoPrecio(precioMinimo, precioMaximo);
 
 
-        if ((!toursFiltrados.isEmpty())) {
 
-            System.out.println("=== TOURS ENTRE $" + precioMinimo + " Y $" + precioMaximo + " ===");
-            for (Tour tour : toursFiltrados) {
-                System.out.println(tour);
-            }
-
-        } else {
-            System.out.println("No se encontraron tours en ese rango de precio.");
-        }
-
-    }
 }
 
 
