@@ -1,6 +1,6 @@
 package model;
 
-public class Persona {
+public class Persona implements Registrable{
 
     private String nombre;
     private String apellido;
@@ -22,6 +22,7 @@ public class Persona {
         this.email = email;
         this.telefono = telefono;
     }
+
 
     /**
      * Obtiene el nombre de la persona.
@@ -152,7 +153,6 @@ public class Persona {
     }
 
 
-
     /**
      * Devuelve una representación en texto del objeto,
      * útil para depuración y visualización de datos.
@@ -169,7 +169,10 @@ public class Persona {
             Dirección        : %s""".formatted(nombre, apellido, rut, email, telefono, direccion);
     }
 
-
+@Override
+    public String mostrarResumen() {
+        return "[PERSONA] %s %s | RUT: %s".formatted(nombre, apellido, rut);
+    }
 }
 
 

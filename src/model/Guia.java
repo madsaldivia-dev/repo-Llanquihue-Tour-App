@@ -3,7 +3,7 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Guia extends Persona {
+public class Guia extends Persona{
 
     private List<String> idiomas = new ArrayList<>();
     private int aniosExperiencia;
@@ -21,7 +21,6 @@ public class Guia extends Persona {
      * @param aniosExperiencia Años de experiencia profesional.
      * @param especialidades Áreas de especialización.
      */
-
 
     public Guia(String nombre, String apellido, Direccion direccion, Rut rut, String email, String telefono, List<String> idiomas, int aniosExperiencia, List<String> especialidades) {
         super(nombre, apellido, direccion, rut, email, telefono);
@@ -93,6 +92,18 @@ public class Guia extends Persona {
      *
      * @return información del guía.
      */
+
+    @Override
+    public String mostrarResumen(){
+
+        return "[GUÍA] %s %s | Idiomas: %s | Experiencia: %d años | Especialidades: %s".formatted(
+                getNombre(),
+                getApellido(),
+                String.join(", ", idiomas),
+                aniosExperiencia,
+                String.join(", ", especialidades)
+        );
+    }
 
     @Override
     public String toString() {
