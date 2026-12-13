@@ -6,7 +6,7 @@ package model;
      * y agrega información relacionada con la empresa
      * y el servicio que ofrece.
      */
-    public class Proveedor extends Persona {
+    public class Proveedor extends Persona{
 
         private String empresa;
         private String tipoDeServicio;
@@ -68,6 +68,18 @@ package model;
             this.codigo = codigo;
         }
 
+        @Override
+        public String mostrarResumen (){
+
+            return "[PROVEEDOR] %s %s | Empresa: %s | Servicio: %s | Código: %s".formatted(
+                    getNombre(),
+                    getApellido(),
+                    empresa,
+                    tipoDeServicio,
+                    codigo
+            );
+        }
+
         /**
          * Devuelve una representación en texto del proveedor.
          *
@@ -75,19 +87,7 @@ package model;
          */
         @Override
         public String toString() {
-            return """
-            ======== PROVEEDOR ========
-            %s
-            Código           : %s
-            Empresa          : %s
-            Tipo de servicio : %s
-            ==========================
-            """.formatted(
-                    super.toString(),
-                    codigo,
-                    empresa,
-                    tipoDeServicio
-            );
+            return mostrarResumen();
         }
     }
 

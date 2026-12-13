@@ -16,6 +16,7 @@ public class GestorDatos2 {
     private ArrayList<Proveedor> proveedores = new ArrayList<>();
     private ArrayList<Parada> paradas = new ArrayList<>();
     private ArrayList<Tour2> tours = new ArrayList<>();
+    GestorEntidades gestorEntidades = new GestorEntidades();
 
     public ArrayList<Guia> getGuias() {
         return guias;
@@ -39,6 +40,8 @@ public class GestorDatos2 {
         proveedores = cargarProveedores(rutaProovedor);
         paradas = cargarParadas(rutaParada);
         tours = cargarTours(rutaTour);
+
+
     }
 
     private ArrayList<Guia> obtenerGuias(String archivo) {
@@ -255,4 +258,6 @@ public class GestorDatos2 {
 
         return lista;
     }
+
+
 }

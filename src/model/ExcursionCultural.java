@@ -8,11 +8,6 @@ public class ExcursionCultural extends ServicioTuristico {
     private String lugarHistorico;
     private boolean incluyeMuseo;
 
-    @Override
-    public void mostrarInformacion() {
-        System.out.println(this);
-    }
-
     public ExcursionCultural(String nombre, String duracion, boolean incluyeSeguro, String tematicaCultural, String lugarHistorico, boolean incluyeMuseo) {
         super(nombre, duracion, incluyeSeguro);
         this.tematicaCultural = tematicaCultural;

@@ -8,11 +8,6 @@ public class RutaGastronomica extends ServicioTuristico {
     private int cantidadParadas;
     private boolean incluyeAlmuerzo;
 
-    @Override
-    public void mostrarInformacion() {
-        System.out.println(this);
-    }
-
     public RutaGastronomica(String nombre, String duracion, boolean incluyeSeguro, String cocinaDestacada, int cantidadParadas, boolean incluyeAlmuerzo) {
         super(nombre, duracion, incluyeSeguro);
         this.cocinaDestacada = cocinaDestacada;

@@ -1,10 +1,13 @@
 package ui;
 
 import data.GestorDatos2;
+import data.GestorEntidades;
 import data.GestorServicios;
 import model.*;
+import util.RutInvalidoException;
 
 import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Clase principal del programa.
@@ -22,21 +25,31 @@ public class Main {
     public static void main(String[] args) {
 
         // Muestra todos los tours cargados desde el archivo.
-     //  cargarRegistros();
+//       cargarRegistros();
 
-        GestorServicios gestor = new GestorServicios();
-        gestor.mostrarServicios();
+     //  GestorEntidades gestorEntidades = new GestorEntidades();
+//        gestorEntidades.mostrarEntidades();
+ //       mostrarResumenes();
+        GestorEntidades registrosEntidades = new GestorEntidades();
+        cargarEntidadesEjemplo(registrosEntidades);
+        System.out.println("=== RESUMEN DE ENTIDADES (polimorfismo) ===");
+        System.out.print(registrosEntidades.obtenerResumenes());
 
+        System.out.println("\n=== DETALLE POR TIPO (instanceof) ===");
+        System.out.print(registrosEntidades.obtenerDetallePorTipo());
+
+        System.out.println("\n=== CONTEO POR TIPO ===");
+        System.out.println(registrosEntidades.contarPorTipo());
     }
 
     private static void cargarRegistros(){
 
 
         GestorDatos2 gestor = new GestorDatos2("resources/Guia.txt", "resources/Proveedor.txt", "resources/Parada.txt", "resources/Tour2.txt");
-//
-//        obtenerGuias(gestor.getGuias());
-//        obtenerProovedor(gestor.getProveedores());
-//        obtenerParada(gestor.getParadas());
+
+        obtenerGuias(gestor.getGuias());
+        obtenerProovedor(gestor.getProveedores());
+        obtenerParada(gestor.getParadas());
         obtenerTours2(gestor.getTours());
     }
 
@@ -119,6 +132,70 @@ public class Main {
             }
         } else {
             System.out.println("No existen tours registrados");
+        }
+    }
+
+    /**
+     * Demo temporal del Paso 2: crea una entidad de cada tipo
+     * y ejecuta mostrarResumen() a través de la interfaz Registrable.
+     */
+    private static void mostrarResumenes() {
+
+        try {
+            Direccion direccion = new Direccion("Puerto Varas", "Av. Costanera", "Los Lagos", 100);
+
+            ArrayList<Registrable> entidades = new ArrayList<>();
+
+            entidades.add(new Guia("Ana", "Soto", direccion, new Rut("12345678-5"),
+                    "ana@llanquihuetour.cl", "+56911111111",
+                    List.of("Español", "Inglés"), 5, List.of("Trekking", "Volcanes")));
+
+            entidades.add(new Proveedor("Luis", "Paz", direccion, new Rut("11111111-1"),
+                    "luis@lagosa.cl", "+56922222222",
+                    "Lago SA", "Paseos en lancha", "P001"));
+
+            entidades.add(new ColaboradorExterno("Eva", "Ríos", direccion, new Rut("22222222-2"),
+                    "eva@fotosur.cl", "+56933333333",
+                    "FotoSur", "Fotografía", 45000.0));
+
+            entidades.add(new Vehiculo("ABCD12", "Mercedes-Benz", 19));
+
+            System.out.println("=== RESUMEN DE ENTIDADES (Registrable) ===");
+            for (Registrable entidad : entidades) {
+                System.out.println(entidad.mostrarResumen());
+            }
+
+        } catch (RutInvalidoException e) {
+            System.out.println("Error al crear entidades: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Carga en el gestor una entidad de cada tipo como datos de ejemplo.
+     *
+     * @param entidades gestor donde se agregan las entidades.
+     */
+    private static void cargarEntidadesEjemplo(GestorEntidades entidades) {
+
+        try {
+            Direccion direccion = new Direccion("Puerto Varas", "Av. Costanera", "Los Lagos", 100);
+
+            entidades.agregar(new Guia("Ana", "Soto", direccion, new Rut("12345678-5"),
+                    "ana@llanquihuetour.cl", "+56911111111",
+                    List.of("Español", "Inglés"), 5, List.of("Trekking", "Volcanes")));
+
+            entidades.agregar(new Proveedor("Luis", "Paz", direccion, new Rut("11111111-1"),
+                    "luis@lagosa.cl", "+56922222222",
+                    "Lago SA", "Paseos en lancha", "P001"));
+
+            entidades.agregar(new ColaboradorExterno("Eva", "Ríos", direccion, new Rut("22222222-2"),
+                    "eva@fotosur.cl", "+56933333333",
+                    "FotoSur", "Fotografía", 45000.0));
+
+            entidades.agregar(new Vehiculo("ABCD12", "Mercedes-Benz", 19));
+
+        } catch (RutInvalidoException e) {
+            System.out.println("Error al crear entidades: " + e.getMessage());
         }
     }
 

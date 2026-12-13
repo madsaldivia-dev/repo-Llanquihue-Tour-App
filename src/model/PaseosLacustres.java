@@ -8,11 +8,6 @@ public class PaseosLacustres extends ServicioTuristico{
     private String duracionNavegacion;
     private boolean incluyeGuia;
 
-    @Override
-    public void mostrarInformacion() {
-        System.out.println(this);
-    }
-
     public PaseosLacustres(String nombre, String duracion, boolean incluyeSeguro, String tipoEmbarcacion, String duracionNavegacion, boolean incluyeGuia) {
         super(nombre, duracion, incluyeSeguro);
         this.tipoEmbarcacion = tipoEmbarcacion;
