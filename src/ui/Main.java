@@ -27,20 +27,59 @@ public class Main {
         // Muestra todos los tours cargados desde el archivo.
 //       cargarRegistros();
 
-     //  GestorEntidades gestorEntidades = new GestorEntidades();
-//        gestorEntidades.mostrarEntidades();
+       GestorEntidades gestorEntidades = new GestorEntidades();
+       gestorEntidades.cargarDatosEjemplo();
  //       mostrarResumenes();
-        GestorEntidades registrosEntidades = new GestorEntidades();
-        cargarEntidadesEjemplo(registrosEntidades);
-        System.out.println("=== RESUMEN DE ENTIDADES (polimorfismo) ===");
-        System.out.print(registrosEntidades.obtenerResumenes());
+//        GestorEntidades registrosEntidades = new GestorEntidades();
+//        cargarEntidadesEjemplo(registrosEntidades);
+//        System.out.println("=== RESUMEN DE ENTIDADES (polimorfismo) ===");
+//        System.out.print(registrosEntidades.obtenerResumenes());
+//
+//        System.out.println("\n=== DETALLE POR TIPO (instanceof) ===");
+//        System.out.print(registrosEntidades.obtenerDetallePorTipo());
+//
+//        System.out.println("\n=== CONTEO POR TIPO ===");
+//        System.out.println(registrosEntidades.contarPorTipo());
 
-        System.out.println("\n=== DETALLE POR TIPO (instanceof) ===");
-        System.out.print(registrosEntidades.obtenerDetallePorTipo());
+        try {
+            Direccion dir = new Direccion("Puerto Montt", "Av. Angelmó", "Los Lagos", 250);
 
-        System.out.println("\n=== CONTEO POR TIPO ===");
-        System.out.println(registrosEntidades.contarPorTipo());
+            Guia nuevo = gestorEntidades.agregarGuia("Pedro", "Núñez",
+                     dir,"15.123.456-7",
+                    "pedro@llanquihuetour.cl", "+56944444444",
+                    "Español, Francés", 3, "Gastronomía");
+
+            System.out.println("Guía creado: " + nuevo.mostrarResumen());
+            System.out.println("Guías: " + gestorEntidades.obtenerGuias());
+
+        } catch (RutInvalidoException e) {
+            System.out.println("RUT inválido: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dato inválido: " + e.getMessage());
+        }
+
+        try {
+            Vehiculo nuevo = gestorEntidades.agregarVehiculo(
+                    "ABCD12",
+                    "Mercedes-Benz",
+                    15
+            );
+
+            if (nuevo != null) {
+                System.out.println("Vehículo creado: " + nuevo.mostrarResumen());
+            } else {
+                System.out.println("No se pudo crear el vehículo.");
+            }
+            System.out.println("Vehículos registrados: "
+                    + gestorEntidades.obtenerVehiculos());
+
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dato inválido: " + e.getMessage());
+        }
+
     }
+
+
 
     private static void cargarRegistros(){
 
@@ -198,6 +237,7 @@ public class Main {
             System.out.println("Error al crear entidades: " + e.getMessage());
         }
     }
+
 
 
 
